@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Full-Stack Creator Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+        .mermaid { display: flex; justify-content: center; margin-top: 2rem; }
+        .card { background-color: #1e293b; border-radius: 0.75rem; padding: 1.5rem; border: 1px solid #334155; }
+        .phase-badge { 
+            display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; 
+            font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem;
+        }
+        .bg-gradient-text {
+            background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-text">The Roadmap for CHOW </h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                A comprehensive path from "Pixel to Production."
+            </p>
+        </header>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8 text-sm">
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-pink-500 mr-2"></span>Creative</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-500 mr-2"></span>Web Fullstack</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-green-500 mr-2"></span>Mobile</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-purple-500 mr-2"></span>AI Engineering</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-orange-500 mr-2"></span>QA & DevOps</div>
+        </div>
+
+        <!-- The Diagram -->
+        <div class="card overflow-x-auto shadow-2xl mb-12">
+            <div class="mermaid">
+                %%{init: {'theme': 'dark', 'themeVariables': { 'fontFamily': 'Inter', 'primaryColor': '#3b82f6', 'edgeLabelBackground':'#1e293b' }}}%%
+                flowchart TD
+                    
+                    subgraph Creative ["🎨 Phase 1: Creative & Visuals"]
+                        direction TB
+                        Figma["Figma: UI/UX & Prototyping"] --> Adobe["Adobe Suite: PS & AI"]
+                        Adobe --> Video["Video: Premiere & Resolve"]
+                        Video --> Motion["Motion: After Effects"]
+                    end
+
+                    subgraph Web ["💻 Phase 2: Web Engineering"]
+                        direction TB
+                        HTMLCSS["HTML5/CSS3 + Tailwind"] --> JS["JS ES6+ & TypeScript"]
+                        JS --> React["React.js Core"]
+                        React --> State["State: Redux/Zustand"]
+                        State --> Next["Next.js Fullstack"]
+                        
+                        Next --> API["API: REST & GraphQL"]
+                        API --> DB[("DB: Postgres + Prisma")]
+                        DB --> Auth["Auth: OAuth/JWT"]
+                    end
+
+                    subgraph Mobile ["📱 Phase 3: Mobile Apps"]
+                        direction TB
+                        RN["React Native (JS Based)"]
+                        KMP["Kotlin Multiplatform (Native Logic)"]
+                        
+                        RN --> Stores["App Store Deployment"]
+                        KMP --> Stores
+                    end
+
+                    subgraph AI ["🧠 Phase 4: AI Engineering"]
+                        direction TB
+                        Py["Python Syntax & Env"] --> Pandas["Data: Pandas/NumPy"]
+                        Pandas --> OpenAI["LLM APIs (OpenAI/Claude)"]
+                        OpenAI --> Vector[("Vector DB: Pinecone")]
+                        Vector --> LangChain["Orchestration: LangChain"]
+                    end
+
+                    subgraph Ops ["🛡️ Phase 5: QA & DevOps"]
+                        direction TB
+                        Manual["Manual QA & Test Plans"] --> Auto["Automation Strategy"]
+                        Auto --> Jest["Unit: Jest/Vitest"]
+                        Auto --> E2E["E2E: Playwright"]
+                        E2E --> CI["CI/CD: GitHub Actions"]
+                        CI --> Docker["Docker & Containers"]
+                        MobileTest["Mobile QA: Maestro"]
+                    end
+
+                    %% Key Connections between Subgraphs
+                    Motion --> HTMLCSS
+                    Auth --> RN
+                    Auth --> KMP
+                    Auth --> OpenAI
+                    
+                    %% Connect development phases to Manual QA first
+                    Next --> Manual
+                    Stores --> Manual
+                    LangChain --> Manual
+                    
+                    %% Connect E2E to Mobile QA
+                    E2E -.-> MobileTest
+                    
+                    %% Styling
+                    classDef creative fill:#db2777,stroke:#831843,color:white;
+                    classDef web fill:#2563eb,stroke:#1e40af,color:white;
+                    classDef mobile fill:#16a34a,stroke:#14532d,color:white;
+                    classDef ai fill:#9333ea,stroke:#581c87,color:white;
+                    classDef ops fill:#ea580c,stroke:#7c2d12,color:white;
+
+                    class Figma,Adobe,Video,Motion creative;
+                    class HTMLCSS,JS,React,State,Next,API,DB,Auth web;
+                    class RN,KMP,Stores mobile;
+                    class Py,Pandas,OpenAI,Vector,LangChain ai;
+                    class Manual,Auto,Jest,E2E,CI,Docker,MobileTest ops;
+            </div>
+        </div>
+
+        <!-- Detailed Curriculum Accordion -->
+        <h2 class="text-3xl font-bold mb-8 text-white border-b border-slate-700 pb-4">Detailed Curriculum</h2>
+
+        <!-- Phase 1 -->
+        <details class="group mb-4 bg-slate-800 rounded-lg border border-slate-700 open:border-pink-500 transition-all">
+            <summary class="flex items-center cursor-pointer p-6 font-bold text-pink-400 text-xl select-none">
+                <span class="mr-4 text-2xl">🎨</span> Phase 1: Creative Stack
+                <span class="ml-auto group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="px-6 pb-6 text-slate-300 grid md:grid-cols-2 gap-6 border-t border-slate-700 pt-4">
+                <div>
+                    <h4 class="font-bold text-white mb-2">Graphic Design</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>Figma:</strong> Auto-layout, Components, Variants, Interactive Prototyping.</li>
+                        <li><strong>Photoshop:</strong> Masking, Layers, Blending Modes, Content-Aware Fill.</li>
+                        <li><strong>Illustrator:</strong> Vector paths, Pen tool mastery, SVG export for web.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2">Video & Motion</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>Premiere Pro:</strong> Multi-cam editing, Keyframing, Audio mixing.</li>
+                        <li><strong>After Effects:</strong> Easing curves, Lower thirds, Lottie file export (for apps).</li>
+                        <li><strong>Codecs:</strong> Understanding Bitrate, H.264 vs H.265, WebM.</li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+
+        <!-- Phase 2 -->
+        <details class="group mb-4 bg-slate-800 rounded-lg border border-slate-700 open:border-blue-500 transition-all">
+            <summary class="flex items-center cursor-pointer p-6 font-bold text-blue-400 text-xl select-none">
+                <span class="mr-4 text-2xl">💻</span> Phase 2: Web Engineering
+                <span class="ml-auto group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="px-6 pb-6 text-slate-300 grid md:grid-cols-2 gap-6 border-t border-slate-700 pt-4">
+                <div>
+                    <h4 class="font-bold text-white mb-2">Frontend Deep Dive</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>React Core:</strong> Virtual DOM, JSX, Props vs State.</li>
+                        <li><strong>Hooks:</strong> useEffect, useState, useContext, useRef, useMemo.</li>
+                        <li><strong>Next.js:</strong> Server Side Rendering (SSR), Static Site Generation (SSG), App Router.</li>
+                        <li><strong>Styling:</strong> Tailwind CSS Grid/Flexbox, ShadCN UI implementation.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2">Backend & Database</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>Node.js:</strong> Event Loop, Express.js vs Hono, Middleware.</li>
+                        <li><strong>Database:</strong> PostgreSQL, SQL Joins, Prisma ORM, Supabase (Baas).</li>
+                        <li><strong>Auth:</strong> JWT (JSON Web Tokens), NextAuth.js, OAuth providers (Google/GitHub).</li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+
+        <!-- Phase 3 -->
+        <details class="group mb-4 bg-slate-800 rounded-lg border border-slate-700 open:border-green-500 transition-all">
+            <summary class="flex items-center cursor-pointer p-6 font-bold text-green-400 text-xl select-none">
+                <span class="mr-4 text-2xl">📱</span> Phase 3: Mobile Development
+                <span class="ml-auto group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="px-6 pb-6 text-slate-300 grid md:grid-cols-2 gap-6 border-t border-slate-700 pt-4">
+                <div>
+                    <h4 class="font-bold text-white mb-2">React Native (Path A)</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>JS Bridge:</strong> Reuse your React/Web skills.</li>
+                        <li><strong>Expo:</strong> Managed workflow for fast deployment.</li>
+                        <li><strong>Components:</strong> View, Text, FlatList, React Navigation.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2">Kotlin Multiplatform (Path B)</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>Shared Logic:</strong> Share Networking (Ktor), DB (SQLDelight) across iOS/Android.</li>
+                        <li><strong>Compose Multiplatform:</strong> Share UI code (similar to React).</li>
+                        <li><strong>Performance:</strong> Near-native performance, no JS bridge.</li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+
+        <!-- Phase 4 -->
+        <details class="group mb-4 bg-slate-800 rounded-lg border border-slate-700 open:border-purple-500 transition-all">
+            <summary class="flex items-center cursor-pointer p-6 font-bold text-purple-400 text-xl select-none">
+                <span class="mr-4 text-2xl">🧠</span> Phase 4: AI Engineering
+                <span class="ml-auto group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="px-6 pb-6 text-slate-300 grid md:grid-cols-2 gap-6 border-t border-slate-700 pt-4">
+                <div>
+                    <h4 class="font-bold text-white mb-2">Python & Data</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>Basics:</strong> Virtual Environments (venv/poetry), Typing, AsyncIO.</li>
+                        <li><strong>Data:</strong> Pandas DataFrames, NumPy arrays.</li>
+                        <li><strong>FastAPI:</strong> Building high-performance Python APIs.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2">LLM Architecture</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>Prompt Engineering:</strong> Chain-of-Thought, System prompts.</li>
+                        <li><strong>RAG:</strong> Embeddings, Vector Stores (Pinecone/Weaviate).</li>
+                        <li><strong>Frameworks:</strong> LangChain (Chains, Agents, Tools), Vercel AI SDK.</li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+
+        <!-- Phase 5 -->
+        <details class="group mb-4 bg-slate-800 rounded-lg border border-slate-700 open:border-orange-500 transition-all">
+            <summary class="flex items-center cursor-pointer p-6 font-bold text-orange-400 text-xl select-none">
+                <span class="mr-4 text-2xl">🛡️</span> Phase 5: QA, Testing & DevOps
+                <span class="ml-auto group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="px-6 pb-6 text-slate-300 grid md:grid-cols-2 gap-6 border-t border-slate-700 pt-4">
+                <div>
+                    <h4 class="font-bold text-white mb-2">Manual QA (Foundational)</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>Test Planning:</strong> Writing Test Cases, Acceptance Criteria.</li>
+                        <li><strong>Tracking:</strong> Jira/Linear tickets, Bug Life Cycle (Open -> Fix -> Verify).</li>
+                        <li><strong>Methods:</strong> Exploratory Testing, Smoke Testing, Usability Testing.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2">Automated QA & DevOps</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-400">
+                        <li><strong>Unit:</strong> Jest/Vitest for logic verification.</li>
+                        <li><strong>E2E (Web):</strong> Playwright (Locators, Traces, Video recording).</li>
+                        <li><strong>Mobile:</strong> Maestro (Simple YAML flows) or Appium.</li>
+                        <li><strong>CI/CD:</strong> GitHub Actions to run tests on every push.</li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</body>
+</html>
